@@ -30,3 +30,9 @@ extension Sequence {
     self.compactMap { mapping[$0] }
   }
 }
+
+extension Sequence where Element == Character {
+  public func joined(separator: String) -> String {
+    self.map(String.init).joined(separator: separator)
+  }
+}

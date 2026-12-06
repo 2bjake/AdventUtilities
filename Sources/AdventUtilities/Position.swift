@@ -59,6 +59,10 @@ public extension Position {
   }
 }
 
+public func makeGrid<T>(repeating element: T, rowCount: Int, colCount: Int) -> [[T]] {
+  Array(repeating: Array(repeating: element, count: colCount), count: rowCount)
+}
+
 extension Array where Element: RandomAccessCollection, Element.Index == Int {
   public typealias BaseElement = Element.Element
 
@@ -112,5 +116,13 @@ extension Array where Element: RandomAccessCollection, Element.Index == Int {
   public func positionsInRow(_ row: Int) -> [Position] {
     guard (0..<numberOfRows).contains(row) else { return [] }
     return (0..<numberOfColumns).map { Position(row, $0) }
+  }
+
+  public func elementsInColumn(_ col: Int) -> [Element.Element] {
+    positionsInColumn(col).map { self[$0] }
+  }
+
+  public func elementsInRow(_ row: Int) -> [Element.Element] {
+    positionsInRow(row).map { self[$0] }
   }
 }
